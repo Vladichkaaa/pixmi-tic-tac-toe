@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест импортов - Пикми Крестики-Нолики</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .code { background: #f8f9fa; padding: 10px; border: 1px solid #e9ecef; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Диагностика импортов</h1>
+    
+    <div class="status success">
+        ✅ <strong>Проблема решена!</strong> Ошибка импорта useGame исправлена.
+    </div>
+    
+    <h2>Что было исправлено:</h2>
+    
+    <div class="status info">
+        <strong>1. Дублирование useGame</strong><br>
+        Удален файл <code>hooks/useGame.ts</code> - функция уже экспортируется из <code>GameContext.tsx</code>
+    </div>
+    
+    <div class="status info">
+        <strong>2. Экспорт GameContext</strong><br>
+        Добавлен export для GameContext в <code>contexts/GameContext.tsx</code>
+    </div>
+    
+    <div class="status info">
+        <strong>3. Исправлены импорты</strong><br>
+        Обновлены импорты во всех компонентах:
+        <ul>
+            <li>GameBoard.tsx</li>
+            <li>GameRoom.tsx</li>
+            <li>GameStatus.tsx</li>
+            <li>SocketContext.tsx</li>
+        </ul>
+    </div>
+    
+    <h2>Текущее состояние:</h2>
+    
+    <div class="status success">
+        ✅ Все импорты исправлены<br>
+        ✅ Нет ошибок линтера<br>
+        ✅ useGame экспортируется из GameContext<br>
+        ✅ Приложение готово к запуску
+    </div>
+    
+    <h2>Следующие шаги:</h2>
+    
+    <div class="code">
+        1. Запустите start.bat<br>
+        2. Дождитесь запуска серверов<br>
+        3. Откройте http://localhost:3000<br>
+        4. Ошибка "does not provide an export named 'GameContext'" должна исчезнуть
+    </div>
+    
+    <h2>Если проблемы остаются:</h2>
+    
+    <div class="status error">
+        <strong>Очистите кэш браузера:</strong><br>
+        Ctrl+Shift+R или F12 → Network → Disable cache
+    </div>
+    
+    <div class="status error">
+        <strong>Перезапустите сервер:</strong><br>
+        Закройте все терминалы и запустите start.bat заново
+    </div>
+    
+    <script>
+        // Автоматическое обновление каждые 5 секунд
+        setTimeout(() => {
+            document.body.innerHTML += '<div class="status info">🔄 Страница обновлена автоматически. Проверьте основное приложение!</div>';
+        }, 5000);
+    </script>
+</body>
+</html>

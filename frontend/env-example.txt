@@ -1,0 +1,9 @@
+# Создайте файл .env в папке frontend с этим содержимым:
+
+# Development
+VITE_SERVER_URL=http://localhost:3001
+
+# Production (замените на ваш backend URL)
+# VITE_SERVER_URL=https://your-backend.railway.app
+# VITE_SERVER_URL=https://your-backend.onrender.com
+# VITE_SERVER_URL=https://your-backend.vercel.app

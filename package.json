@@ -1,0 +1,20 @@
+{
+  "name": "pixmi-tic-tac-toe",
+  "version": "1.0.0",
+  "description": "Онлайн игра в крестики-нолики с уникальной механикой исчезающих символов",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "lint": "cd frontend && npm run lint"
+  },
+  "keywords": ["tic-tac-toe", "game", "multiplayer", "websocket", "react", "nodejs"],
+  "author": "Claude Task Master",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

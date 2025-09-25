@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест - Пикми Крестики-Нолики</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #FFF0F5;
+            color: #2D1B2E;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .title {
+            font-size: 32px;
+            color: #FF69B4;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 0px #FFB3D9;
+        }
+        
+        .button {
+            background: #FF69B4;
+            color: white;
+            font-size: 16px;
+            padding: 15px 30px;
+            border: 3px solid #FF69B4;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #FFB3D9;
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            background: #FF1493;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #FFB3D9;
+        }
+        
+        .status {
+            margin-top: 20px;
+            font-size: 12px;
+            text-align: center;
+            padding: 10px;
+            background: #FFEEF8;
+            border: 2px solid #FF69B4;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Пикми<br>Крестики-Нолики</h1>
+    
+    <button class="button" onclick="testConnection()">
+        Тест подключения
+    </button>
+    
+    <div class="status" id="status">
+        Готов к тестированию...
+    </div>
+    
+    <script>
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+        
+        function testConnection() {
+            updateStatus('Тестирую подключение к серверу...');
+            
+            fetch('http://localhost:3001/api/health')
+                .then(response => response.json())
+                .then(data => {
+                    updateStatus('✅ Сервер работает! Статус: ' + data.status);
+                })
+                .catch(error => {
+                    updateStatus('❌ Ошибка подключения: ' + error.message);
+                });
+        }
+        
+        // Автоматический тест при загрузке
+        window.onload = function() {
+            setTimeout(testConnection, 1000);
+        };
+    </script>
+</body>
+</html>

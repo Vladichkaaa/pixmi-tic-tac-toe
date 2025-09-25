@@ -1,0 +1,286 @@
+# Cursor Rules - Правила для оптимальной разработки
+
+## Общие принципы кодирования
+
+### Стиль кода
+- Используй 2 пробела для отступов в JavaScript/TypeScript/React
+- Используй 4 пробела для отступов в Python
+- Максимальная длина строки: 100 символов
+- Всегда используй точки с запятой в JavaScript/TypeScript
+- Предпочитай одинарные кавычки для строк в JavaScript/TypeScript
+- Используй двойные кавычки для строк в Python
+
+### Именование
+- Используй camelCase для переменных и функций в JavaScript/TypeScript
+- Используй PascalCase для компонентов React и классов
+- Используй UPPER_SNAKE_CASE для констант
+- Используй snake_case для переменных и функций в Python
+- Имена должны быть описательными и понятными
+
+### Структура проекта
+- Группируй связанные файлы в папки по функциональности
+- Используй index файлы для экспорта из папок
+- Размещай типы TypeScript в отдельных файлах или в начале файла
+- Создавай отдельные папки для компонентов, утилит, хуков, типов
+
+## JavaScript/TypeScript
+
+### Лучшие практики
+- Всегда типизируй функции и переменные в TypeScript
+- Используй строгий режим TypeScript
+- Предпочитай const над let, избегай var
+- Используй деструктуризацию для объектов и массивов
+- Применяй async/await вместо .then() для промисов
+- Используй optional chaining (?.) и nullish coalescing (??)
+
+### Функции
+- Предпочитай стрелочные функции для коротких функций
+- Используй именованные функции для основной логики
+- Всегда возвращай явный тип в TypeScript функциях
+- Используй JSDoc комментарии для сложных функций
+
+```typescript
+// Хорошо
+const calculateTotal = (items: Item[]): number => {
+  return items.reduce((sum, item) => sum + item.price, 0);
+};
+
+// Плохо
+function calculateTotal(items) {
+  let total = 0;
+  for (var i = 0; i < items.length; i++) {
+    total = total + items[i].price;
+  }
+  return total;
+}
+```
+
+## React
+
+### Компоненты
+- Используй функциональные компоненты с хуками
+- Один компонент на файл
+- Экспортируй компонент по умолчанию
+- Используй TypeScript интерфейсы для props
+- Применяй React.memo для оптимизации производительности
+
+### Хуки
+- Следуй правилам хуков React
+- Создавай кастомные хуки для повторяющейся логики
+- Используй useCallback и useMemo для оптимизации
+- Группируй связанные состояния в useReducer
+
+```typescript
+// Пример хорошего React компонента
+interface ButtonProps {
+  children: React.ReactNode;
+  onClick: () => void;
+  variant?: 'primary' | 'secondary';
+  disabled?: boolean;
+}
+
+export default function Button({ 
+  children, 
+  onClick, 
+  variant = 'primary', 
+  disabled = false 
+}: ButtonProps) {
+  return (
+    <button
+      className={`btn btn--${variant}`}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+}
+```
+
+## Python
+
+### Стиль кода
+- Следуй PEP 8
+- Используй type hints для всех функций
+- Применяй docstrings для документирования
+- Используй f-strings для форматирования строк
+- Предпочитай list/dict comprehensions где это уместно
+
+```python
+# Хорошо
+def calculate_total(items: list[dict[str, float]]) -> float:
+    """Вычисляет общую сумму товаров."""
+    return sum(item['price'] for item in items)
+
+# Плохо
+def calculate_total(items):
+    total = 0
+    for item in items:
+        total = total + item['price']
+    return total
+```
+
+## Управление состоянием
+
+### Локальное состояние
+- Используй useState для простого состояния
+- Применяй useReducer для сложного состояния
+- Храни состояние как можно ближе к месту использования
+
+### Глобальное состояние
+- Используй Context API для небольших приложений
+- Применяй Redux Toolkit для сложных приложений
+- Избегай prop drilling
+
+## Обработка ошибок
+
+### JavaScript/TypeScript
+- Всегда обрабатывай ошибки в async функциях
+- Используй try-catch блоки
+- Создавай кастомные типы ошибок
+- Логируй ошибки для отладки
+
+### React
+- Используй Error Boundaries для отловки ошибок
+- Показывай пользователю понятные сообщения об ошибках
+- Предоставляй fallback UI
+
+## Тестирование
+
+### Принципы
+- Пиши тесты для критической логики
+- Используй описательные названия тестов
+- Следуй принципу AAA (Arrange, Act, Assert)
+- Тестируй поведение, а не реализацию
+
+### Инструменты
+- Jest для unit тестов
+- React Testing Library для тестирования компонентов
+- Cypress или Playwright для E2E тестов
+
+## Производительность
+
+### Общие принципы
+- Избегай преждевременной оптимизации
+- Измеряй производительность перед оптимизацией
+- Используй профилировщики для поиска узких мест
+
+### React оптимизации
+- Используй React.memo для дорогих компонентов
+- Применяй useCallback и useMemo осознанно
+- Избегай создания объектов в render функциях
+- Используй lazy loading для больших компонентов
+
+## Безопасность
+
+### Общие принципы
+- Никогда не храни секреты в коде
+- Валидируй все пользовательские данные
+- Используй HTTPS для всех запросов
+- Применяй Content Security Policy
+
+### Frontend
+- Санитизируй пользовательский ввод
+- Избегай dangerouslySetInnerHTML без санитизации
+- Используй CSRF токены для форм
+
+## Git и управление версиями
+
+### Коммиты
+- Пиши описательные сообщения коммитов
+- Используй conventional commits формат
+- Делай атомарные коммиты
+- Не коммить сгенерированные файлы
+
+### Ветки
+- Используй feature branches для новых функций
+- Применяй meaningful названия веток
+- Регулярно делай rebase с main веткой
+- Удаляй merged ветки
+
+## Документация
+
+### Код
+- Не используй комментарии
+
+### API
+- Документируй все публичные API
+- Используй OpenAPI/Swagger для REST API
+- Предоставляй примеры использования
+- Указывай типы параметров и возвращаемых значений
+
+## Инструменты разработки
+
+### Линтеры и форматтеры
+- ESLint для JavaScript/TypeScript
+- Prettier для форматирования кода
+- Black для Python
+- Настрой pre-commit hooks
+
+### Редактор
+- Используй расширения для подсветки синтаксиса
+- Настрой автоформатирование при сохранении
+- Включи показ ошибок TypeScript/ESLint
+- Используй snippets для частых паттернов
+
+## Примеры плохих практик, которых следует избегать
+
+```typescript
+// ❌ Плохо - мутация props
+function BadComponent({ items }: { items: Item[] }) {
+  items.push(newItem); // Никогда не мутируй props!
+  return <div>{items.length}</div>;
+}
+
+// ❌ Плохо - любой тип
+function badFunction(data: any): any {
+  return data.whatever.something;
+}
+
+// ❌ Плохо - неописательные названия
+const d = new Date();
+const u = users.filter(x => x.a);
+
+// ❌ Плохо - магические числа
+if (user.age > 18) {
+  // Что означает 18?
+}
+```
+
+## Хорошие практики
+
+```typescript
+// ✅ Хорошо - иммутабельность
+function GoodComponent({ items }: { items: Item[] }) {
+  const newItems = [...items, newItem];
+  return <div>{newItems.length}</div>;
+}
+
+// ✅ Хорошо - строгие типы
+interface User {
+  id: string;
+  name: string;
+  age: number;
+}
+
+function processUser(user: User): UserProfile {
+  return {
+    id: user.id,
+    displayName: user.name,
+    isAdult: user.age >= LEGAL_AGE
+  };
+}
+
+// ✅ Хорошо - описательные названия и константы
+const LEGAL_AGE = 18;
+const currentDate = new Date();
+const activeUsers = users.filter(user => user.isActive);
+
+if (user.age >= LEGAL_AGE) {
+  // Понятно, что проверяем совершеннолетие
+}
+```
+
+---
+
+Эти правила помогут поддерживать высокое качество кода и консистентность в проекте. Регулярно пересматривай и обновляй эти правила по мере развития проекта и команды.
